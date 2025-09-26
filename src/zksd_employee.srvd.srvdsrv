@@ -1,0 +1,4 @@
+@EndUserText.label: 'Employee'
+define service Zksd_employee {
+  expose zki_emp;
+}

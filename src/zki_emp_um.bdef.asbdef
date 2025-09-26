@@ -1,0 +1,22 @@
+unmanaged implementation in class zbp_ki_emp_um unique;
+strict ( 2 );
+with draft;
+define behavior for ZKI_EMP_UM alias Employee
+draft table zkemp_um_dr
+//late numbering
+early numbering
+lock master
+total etag Lastchangedat
+authorization master ( instance )
+etag master Locallastchangedat
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Id;
+  draft action Edit;
+  draft action Discard;
+  draft action Activate optimized;
+  draft action Resume;
+  draft determine action Prepare;
+}

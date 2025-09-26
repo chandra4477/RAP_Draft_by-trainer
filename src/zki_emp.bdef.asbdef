@@ -1,0 +1,28 @@
+managed implementation in class zbp_ki_emp1 unique;
+strict ( 2 );
+with draft;
+define behavior for zki_emp alias Employee
+//persistent table zki_employee
+with unmanaged save
+lock master
+total etag Lastchangedat
+authorization master ( instance )
+etag master Locallastchangedat
+draft table zkemp_draft
+
+{
+  validation check_input on save {create;update;}
+  determination fill_dept on modify {field Location;}
+  side effects { field Location affects field Department; }
+  action ( features : instance ) updateStatus parameter zkirparam result[1] $self;
+  event employeeJoined ;
+  create ( authorization : global );
+  update ( precheck );
+  delete;
+  field ( numbering : managed, readonly ) Id;
+  draft action Edit;
+  draft action Discard;
+  draft action Activate optimized;
+  draft action Resume;
+  draft determine action Prepare{validation check_input;}
+}
